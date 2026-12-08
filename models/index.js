@@ -1,0 +1,18 @@
+import mongoose from 'mongoose';
+const {Schema}=mongoose;
+const adminSchema=new Schema({email:{type:String,required:true,unique:true,lowercase:true},passwordHash:{type:String,required:true},role:{type:String,default:'admin'}},{timestamps:true});
+const foodSchema=new Schema({name:{type:String,required:true,trim:true},description:{type:String,default:''},category:{type:String,required:true},price:{type:Number,required:true,min:0},image:{type:String,default:''},available:{type:Boolean,default:true},featured:{type:Boolean,default:false}},{timestamps:true});
+const reservationSchema=new Schema({reservationId:{type:String,unique:true},name:{type:String,required:true},email:{type:String,required:true,lowercase:true},phone:{type:String,required:true},guests:{type:Number,required:true,min:1,max:8},date:{type:Date,required:true},time:{type:String,required:true},preference:{type:String,default:'Any'},specialRequests:{type:String,default:''},table:{type:Schema.Types.ObjectId,ref:'Table',default:null},tableNumber:{type:String,default:''},status:{type:String,enum:['Pending','Confirmed','Rejected','Cancelled','Completed'],default:'Pending'},sample:{type:Boolean,default:false}},{timestamps:true});
+const tableSchema=new Schema({number:{type:String,required:true,unique:true},capacity:{type:Number,required:true},area:{type:String,enum:['Indoor','Outdoor','VIP'],required:true},active:{type:Boolean,default:true}},{timestamps:true});
+const categorySchema=new Schema({name:{type:String,required:true,unique:true},description:{type:String,default:''}},{timestamps:true});
+const reviewSchema=new Schema({name:{type:String,required:true},rating:{type:Number,min:1,max:5,required:true},message:{type:String,required:true},approved:{type:Boolean,default:true},sample:{type:Boolean,default:false}},{timestamps:true});
+const contactSchema=new Schema({name:String,email:String,phone:String,message:String},{timestamps:true});
+const settingsSchema=new Schema({key:{type:String,unique:true},value:Schema.Types.Mixed},{timestamps:true});
+export const Admin=mongoose.models.Admin||mongoose.model('Admin',adminSchema);
+export const Food=mongoose.models.Food||mongoose.model('Food',foodSchema);
+export const Reservation=mongoose.models.Reservation||mongoose.model('Reservation',reservationSchema);
+export const Table=mongoose.models.Table||mongoose.model('Table',tableSchema);
+export const Category=mongoose.models.Category||mongoose.model('Category',categorySchema);
+export const Review=mongoose.models.Review||mongoose.model('Review',reviewSchema);
+export const Contact=mongoose.models.Contact||mongoose.model('Contact',contactSchema);
+export const Setting=mongoose.models.Setting||mongoose.model('Setting',settingsSchema);
